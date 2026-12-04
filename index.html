@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0c3b2e" />
+  <meta name="description" content="رحلة الثلاثين يومًا نحو حياة أقرب إلى الله" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>30 يوم مسلم — رحلة الثلاثين يومًا نحو حياة أقرب إلى الله</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald-dark: #0c3b2e;
+      --emerald-mid: #145341;
+      --emerald-soft: #e8f3ef;
+      --gold: #c59b27;
+      --gold-light: #f6eed6;
+      --ivory: #fbf8f1;
+      --beige: #f2eadc;
+      --beige-border: #dfd2ba;
+      --ink: #1b2420;
+      --muted: #5c6b64;
+      --danger: #9e3b33;
+      --success: #1b6b4f;
+      --shadow: 0 8px 24px rgba(12, 59, 46, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--ivory);
+      color: var(--ink);
+      line-height: 1.7;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(197, 155, 39, 0.09) 0%, transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(12, 59, 46, 0.07) 0%, transparent 42%);
+    }
+
+    body.friday-mode {
+      background-color: #faf5e8;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(197, 155, 39, 0.22) 0%, transparent 52%),
+        radial-gradient(circle at 10% 25%, rgba(12, 59, 46, 0.08) 0%, transparent 40%);
+    }
+
+    .quran-font { font-family: 'Amiri', serif; }
+
+    /* Header */
+    .hero-header {
+      background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald-mid) 100%);
+      color: #fff;
+      padding: 24px 18px 34px;
+      border-bottom: 4px solid var(--gold);
+      position: relative;
+      overflow: hidden;
+    }
+
+    body.friday-mode .hero-header {
+      background: linear-gradient(135deg, #092c22 0%, #164939 55%, #6d5111 140%);
+      border-bottom-color: #e2b83b;
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.07;
+      background-image: radial-gradient(#fff 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px 48px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-moon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(246, 238, 214, 0.45);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .brand h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .brand p {
+      font-size: 0.88rem;
+      color: var(--gold-light);
+    }
+
+    .btn {
+      font-family: 'Cairo', sans-serif;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4ab35, var(--gold));
+      color: #16201c;
+      box-shadow: 0 4px 14px rgba(197, 155, 39, 0.35);
+    }
+
+    .btn-emerald {
+      background: var(--emerald-dark);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-light-outline {
+      background: var(--ivory);
+      color: var(--emerald-dark);
+      border: 1px solid var(--beige-border);
+    }
+
+    /* Dashboard Summary Strip */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 12px 14px;
+      backdrop-filter: blur(4px);
+    }
+
+    .stat-label { font-size: 0.78rem; color: var(--gold-light); }
+    .stat-value { font-size: 1.25rem; font-weight: 800; margin-top: 2px; }
+    .stat-sub { font-size: 0.75rem; opacity: 0.88; }
+
+    /* 30-Day Strip */
+    .days-strip-wrap {
+      margin-top: -18px;
+      background: #fff;
+      border: 1px solid var(--beige-border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .days-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .days-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+    }
+
+    .day-pill {
+      min-width: 76px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--beige-border);
+      background: var(--ivory);
+      text-align: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .day-pill.active {
+      background: var(--emerald-dark);
+      color: #fff;
+      border-color: var(--emerald-dark);
+    }
+
+    .day-pill.friday-pill:not(.active) {
+      border-color: var(--gold);
+      background: var(--gold-light);
+    }
+
+    .day-pill .d-num { font-weight: 800; font-size: 0.92rem; }
+    .day-pill .d-date { font-size: 0.72rem; opacity: 0.85; }
+    .day-pill .d-badge { font-size: 0.68rem; margin-top: 2px; color: var(--gold); font-weight: 700; }
+    .day-pill.active .d-badge { color: var(--gold-light); }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      font-family: 'Cairo', sans-serif;
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--beige-border);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--emerald-dark);
+      color: #fff;
+      border-color: var(--emerald-dark);
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: #fff;
+      border: 1px solid var(--beige-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .friday-banner {
+      background: linear-gradient(120deg, #fff8e3, #f6e7b8);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(197, 155, 39, 0.18);
+    }
+
+    .fasting-banner {
+      background: linear-gradient(120deg, #eef7f3, #dff0e9);
+      border: 2px solid var(--emerald-mid);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--beige);
+    }
+
+    .section-title h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--emerald-dark);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald-dark); }
+    .badge-gold { background: var(--gold-light); color: #7c5c09; }
+    .badge-muted { background: #eef0ef; color: var(--muted); }
+
+    /* Prayers */
+    .prayer-card {
+      background: var(--ivory);
+      border: 1px solid var(--beige-border);
+      border-radius: 15px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .prayer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .prayer-name {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--emerald-dark);
+    }
+
+    .methods-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .method-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--beige-border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .method-option.selected {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-mid);
+      color: var(--emerald-dark);
+    }
+
+    .prayer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .nafl-box {
+      background: #fff;
+      border: 1px dashed var(--gold);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+
+    .nafl-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #7c5c09;
+      margin-bottom: 8px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--ivory);
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+    }
+
+    .check-row label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    input[type="checkbox"], input[type="radio"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--emerald-dark);
+      cursor: pointer;
+    }
+
+    input[type="text"], input[type="number"], input[type="time"], select, textarea {
+      font-family: 'Cairo', sans-serif;
+      border: 1px solid var(--beige-border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .tasbih-display {
+      text-align: center;
+      background: var(--ivory);
+      border: 2px solid var(--beige-border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .tasbih-count {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      line-height: 1.1;
+    }
+
+    .tasbih-btn {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      border-radius: 14px;
+      margin-top: 12px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: var(--beige);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--emerald-mid), var(--gold));
+      transition: width 0.3s ease;
+    }
+
+    .chart-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 170px;
+      padding: 14px 10px 8px;
+      background: var(--ivory);
+      border: 1px solid var(--beige-border);
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+
+    .chart-col {
+      flex: 1;
+      min-width: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .chart-bar {
+      width: 100%;
+      max-width: 22px;
+      background: linear-gradient(180deg, var(--gold), var(--emerald-dark));
+      border-radius: 6px 6px 0 0;
+      min-height: 3px;
+      transition: height 0.25s ease;
+    }
+
+    .chart-lbl {
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .note-box {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--ivory);
+      border-right: 3px solid var(--gold);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 600px) {
+      .brand h1 { font-size: 1.25rem; }
+      .stat-value { font-size: 1.08rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero-header">
+    <div class="hero-pattern"></div>
+    <div class="container" style="padding-bottom: 0;">
+      <div class="top-bar">
+        <div class="brand">
+          <div class="brand-moon">🌙</div>
+          <div>
+            <h1>30 يوم مسلم</h1>
+            <p>رحلة الثلاثين يومًا نحو حياة أقرب إلى الله • من الجمعة 4 ديسمبر 2026 إلى السبت 2 يناير 2027</p>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button class="btn btn-gold" id="installAppBtn" onclick="installApp()" hidden>⬇ تثبيت التطبيق</button>
+          <button class="btn btn-gold" onclick="startTodayJourney()">✦ ابدأ عبادات اليوم</button>
+          <button class="btn btn-outline" onclick="switchTab('stats')">📊 الإحصائيات</button>
+          <button class="btn btn-outline" onclick="switchTab('data')">💾 حفظ ومزامنة</button>
+        </div>
+      </div>
+
+      <div class="summary-grid" id="heroStats"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 30 Days Selector -->
+    <section class="days-strip-wrap">
+      <div class="days-header">
+        <div>
+          <strong id="selectedDayHeading" style="color: var(--emerald-dark); font-size: 1.05rem;"></strong>
+          <span id="selectedDaySpecialBadge" style="margin-right: 8px;"></span>
+        </div>
+        <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+          <label style="font-size: 0.82rem; color: var(--muted);">المدينة للمواقيت:</label>
+          <select id="citySelect" onchange="updateCity(this.value)">
+            <option value="cairo">القاهرة / مصر</option>
+            <option value="makkah">مكة المكرمة</option>
+            <option value="madinah">المدينة المنورة</option>
+            <option value="riyadh">الرياض</option>
+            <option value="amman">عمّان</option>
+            <option value="istanbul">إسطنبول</option>
+          </select>
+          <button class="btn btn-light-outline" style="padding: 6px 11px; font-size: 0.8rem;" onclick="jumpToRealOrFirstDay()">اليوم الحالي</button>
+        </div>
+      </div>
+      <div class="days-scroll" id="daysStrip"></div>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="nav-tabs" aria-label="أقسام الرحلة">
+      <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">الرحلة اليومية الكاملة</button>
+      <button class="tab-btn" data-tab="prayers" onclick="switchTab('prayers')">🕌 الصلوات والنوافل</button>
+      <button class="tab-btn" data-tab="quran" onclick="switchTab('quran')">📖 القرآن الكريم</button>
+      <button class="tab-btn" data-tab="istighfar" onclick="switchTab('istighfar')">📿 الاستغفار</button>
+      <button class="tab-btn" data-tab="sunnah" onclick="switchTab('sunnah')">🌿 سنة اليوم والهداية</button>
+      <button class="tab-btn" data-tab="harvest" onclick="switchTab('harvest')">🏆 حصاد يومك وهل تعلم؟</button>
+      <button class="tab-btn" data-tab="stats" onclick="switchTab('stats')">📈 الإحصائيات</button>
+      <button class="tab-btn" data-tab="data" onclick="switchTab('data')">💾 حفظ البيانات</button>
+    </nav>
+
+    <!-- Dynamic Banners for Friday & Monday/Thursday -->
+    <div id="specialDayContainer"></div>
+
+    <!-- Main Content Sections -->
+    <div id="tab-prayers" class="tab-section">
+      <div class="card">
+        <div class="section-title">
+          <h2>🕌 الصلوات الخمس المفروضة والنوافل الخاصة بكل صلاة</h2>
+          <span class="badge badge-emerald">كل صلاة في بطاقة مستقلة • اختيار طريقة واحدة لكل صلاة</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 14px;">
+          حدّد طريقة أداء الصلاة (في المسجد، منفردًا، أو في جماعة خارج المسجد)، أو فعّل خيار «عذر شرعي» دون خصم أي نقاط. النوافل والسنن الرواتب مفصولة بوضوح تحت كل صلاة.
+        </p>
+        <div id="prayersList"></div>
+      </div>
+    </div>
+
+    <div id="tab-quran" class="tab-section">
+      <div class="card">
+        <div class="section-title">
+          <h2>📖 قسم القرآن الكريم</h2>
+          <span class="badge badge-gold">الورد اليومي • سورة البقرة • الحفظ والمراجعة</span>
+        </div>
+        <div class="grid-3" id="quranSections"></div>
+      </div>
+    </div>
+
+    <div id="tab-istighfar" class="tab-section">
+      <div class="card">
+        <div class="section-title">
+          <h2>📿 قسم الاستغفار اليومي</h2>
+          <span class="badge badge-emerald">عداد تفاعلي وهدف قابل للتعديل</span>
+        </div>
+        <div id="istighfarSection"></div>
+      </div>
+    </div>
+
+    <div id="tab-sunnah" class="tab-section">
+      <div class="card">
+        <div class="section-title">
+          <h2>🌿 إحياء السنن النبوية — سنة اليوم</h2>
+          <span class="badge badge-gold">سنة نبوية موثقة يوميًا لمدة 30 يومًا</span>
+        </div>
+        <div id="sunnahSection"></div>
+      </div>
+    </div>
+
+    <div id="tab-harvest" class="tab-section">
+      <div class="grid-2">
+        <div class="card" id="harvestCard"></div>
+        <div class="card" id="didYouKnowCard"></div>
+      </div>
+    </div>
+
+    <div id="tab-stats" class="tab-section">
+      <div class="card" id="statsCard"></div>
+    </div>
+
+    <div id="tab-data" class="tab-section">
+      <div class="card" id="dataCard"></div>
+    </div>
+  </main>
+
+  <script>
+    // Start Date: Friday, December 4, 2026 (30 days -> ends Saturday, January 2, 2027)
+    const START_DATE = new Date(2026, 11, 4); // Month is 0-indexed (11 = December)
+    const TOTAL_DAYS = 30;
+    const STORAGE_KEY = 'thirtyDaysMuslim_v1_dec5_2026';
+
+    const CITIES = {
+      cairo:   { name: 'القاهرة',   fajr: '05:08', dhuhr: '11:48', asr: '14:38', maghrib: '16:56', isha: '18:17' },
+      makkah:  { name: 'مكة المكرمة', fajr: '05:24', dhuhr: '12:22', asr: '15:35', maghrib: '17:33', isha: '19:03' },
+      madinah: { name: 'المدينة المنورة', fajr: '05:31', dhuhr: '12:24', asr: '15:26', maghrib: '17:26', isha: '18:56' },
+      riyadh:  { name: 'الرياض',   fajr: '05:02', dhuhr: '11:46', asr: '14:43', maghrib: '16:58', isha: '18:28' },
+      amman:   { name: 'عمّان',    fajr: '05:04', dhuhr: '11:36', asr: '14:19', maghrib: '16:36', isha: '17:58' },
+      istanbul:{ name: 'إسطنبول',  fajr: '06:06', dhuhr: '13:02', asr: '15:27', maghrib: '17:35', isha: '18:59' }
+    };
+
+    const PRAYERS_CONFIG = [
+      {
+        id: 'fajr',
+        name: 'صلاة الفجر',
+        fardPoints: 10,
+        nafls: [
+          { id: 'fajr_sunnah_before', label: 'ركعتا سنة الفجر القبلية (سنة راتبة مؤكدة)', points: 5 }
+        ]
+      },
+      {
+        id: 'dhuhr',
+        name: 'صلاة الظهر',
+        fardPoints: 10,
+        nafls: [
+          { id: 'dhuhr_before_4', label: 'أربع ركعات سنة قبلية (ركعتان + ركعتان)', points: 5 },
+          { id: 'dhuhr_after_2', label: 'ركعتا السنة البعدية', points: 5 }
+        ]
+      },
+      {
+        id: 'asr',
+        name: 'صلاة العصر',
+        fardPoints: 10,
+        nafls: [
+          { id: 'asr_before_4', label: 'أربع ركعات نافلة قبل العصر (مستحبة وليست من السنن الرواتب المؤكدة)', points: 5 }
+        ]
+      },
+      {
+        id: 'maghrib',
+        name: 'صلاة المغرب',
+        fardPoints: 10,
+        nafls: [
+          { id: 'maghrib_after_2', label: 'ركعتا السنة البعدية', points: 5 }
+        ]
+      },
+      {
+        id: 'isha',
+        name: 'صلاة العشاء',
+        fardPoints: 10,
+        nafls: [
+          { id: 'isha_after_2', label: 'ركعتا السنة البعدية', points: 5 },
+          { id: 'witr', label: 'صلاة الوتر (نافلة في الليل)', points: 5 }
+        ]
+      }
+    ];
+
+    const FRIDAY_DEEDS = [
+      { id: 'fr_ghusl', label: '1. الاغتسال يوم الجمعة', points: 5 },
+      { id: 'fr_adorn', label: '2. التطيب والتجمل ولبس أفضل الثياب المناسبة', points: 5 },
+      { id: 'fr_early', label: '3. التبكير إلى صلاة الجمعة', points: 5 },
+      { id: 'fr_kahf', label: '4. قراءة سورة الكهف', points: 10 },
+      { id: 'fr_salawat', label: '5. الإكثار من الصلاة على النبي ﷺ', points: 5 },
+      { id: 'fr_dua', label: '6. الدعاء وتحري ساعة الإجابة', points: 5 },
+      { id: 'fr_khutbah', label: '7. الإنصات إلى خطبة الجمعة', points: 5 },
+      { id: 'fr_jumuah', label: '8. صلاة الجمعة', points: 10 }
+    ];
+
+    // 30 Authentic/Verified Sunnahs across the 30 days
+    const SUNNAHS_30 = [
+      { title: 'السواك عند الوضوء والصلاة وعند دخول البيت', how: 'استخدام السواك أو الفرشاة برفق لتطهير الفم ابتغاء مرضاة الله.', hadith: '«لولا أن أشق على أمتي لأمرتهم بالسواك عند كل صلاة»', source: 'صحيح البخاري ومسلم', grade: 'حديث صحيح' },
+      { title: 'إفشاء السلام بين المسلمين', how: 'إلقاء تحية السلام «السلام عليكم ورحمة الله وبركاته» على من تعرف ومن لا تعرف.', hadith: '«أفشوا السلام بينكم»', source: 'صحيح مسلم', grade: 'حديث صحيح' },
+      { title: 'التسمية قبل الطعام والأكل باليمين', how: 'قول «بسم الله» قبل الأكل، والأكل باليد اليمنى ومما يليكَ.', hadith: '«يا غلام، سمِّ الله، وكُل بيمينك، وكُل مما يليك»', source: 'صحيح البخاري ومسلم', grade: 'حديث صحيح' },
+      { title: 'الوضوء قبل النوم', how: 'توضؤ وضوءك للصلاة قبل الذهاب إلى الفراش.', hadith: '«إذا أتيت مضجعك فتوضأ وضوءك للصلاة»', source: 'صحيح البخاري ومسلم', grade: 'حديث صحيح' },
+      { title: 'النوم على الشق الأيمن', how: 'الاضطجاع على الجانب الأيمن عند بدء النوم.', hadith: '«ثم اضطجع على شقك الأيمن»', source: 'صحيح البخاري ومسلم', grade: 'حديث صحيح' },
+      { title: 'الدعاء عند دخول المنزل', how: 'ذكر الله عند دخول البيت والسلام على أهله إن وُجدوا.', hadith: '«إذا دخل الرجل بيته فذكر الله عند دخوله وعند طعامه قال الشيطان: لا مبيت لكم ولا عشاء»', source: 'صحيح مسلم', grade: 'حديث صحيح' },
+      { title: 'صلاة الضحى', how: 'صلاة ركعتين أو أكثر بعد ارتفاع الشمس قيد رمح إلى ما قبل الزوال.', hadith: '«يصبح على كل سلامى من أحدكم صدقة... ويجزئ من ذلك ركعتان يركعهما من الضحى»', source: 'صحيح مسلم', grade: 'حديث صحيح' },
+      { title: 'الحمد بعد الطعام والشراب', how: 'حمد الله عقب الأكل أو الشرب اعترافًا بنعمته.', hadith: '«إن الله ليرضى عن العبد أن يأكل الأكلة فيحمده عليها، أو يشرب الشربة فيحمده عليها»', source: 'صحيح مسلم', grade: 'حديث صحيح' },
+      { title: 'الذكر دبر الصلوات المكتوبة', how: 'الاستغفار ثلاثًا ثم قول: «اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام» والتسبيح والتحميد والتكبير.', hadith: 'كان النبي ﷺ إذا انصرف من صلاته استغفر ثلاثًا وقال: «اللهم أنت السلام...»', source: 'صحيح مسلم', grade: 'حديث صحيح' },
+      { title: 'الدعاء عند الخروج من المنزل', how: 'قول: «بسم الله، توكلت على الله، ولا حول ولا قوة إلا بالله».', hadith: '«إذا خرج الرجل من بيته فليقل: بسم الله توكلت على الله...»', source: 'سنن أبي داود والترمذي', grade: 'حديث صحيح' },
+      { title: 'التبسم في وجه المسلم', how: 'ملاقاة الناس بوجه طلق وبشاشة قلب.', hadith: '«تبسمك في وجه أخيك لك صدقة»', source: 'سنن الترمذي', grade: 'حديث صحيح / حسن لغيره' },
+      { title: 'القول مثل ما يقول المؤذن', how: 'ترديد كلمات الأذان خلف المؤذن ثم الصلاة على النبي ﷺ وسؤال الوسيلة له.', hadith: '«إذا سمعتم المؤذن فقولوا مثل ما يقول»', source: 'صحيح البخاري ومسلم', grade: 'حديث صحيح' },
+      { title: 'الهدوء والسكينة عند المشي إلى الصلاة', how: 'المشي إلى المسجد بوقار وطمأنينة دون عجلة أو ركض.', hadith: '«إذا سمعتم الإقامة فامشوا إلى الصلاة وعليكم السكينة والوقار»', source: 'صحيح البخاري ومسلم', grade: 'حديث صحيح' },
+      { title: 'إماطة الأذى عن الطريق', how: 'إزالة ما يؤذي المارة من حجر أو شوك أو مخلفات.', hadith: '«وتميط الأذى عن الطريق صدقة»', source: 'صحيح البخاري ومسلم', grade: 'حديث صحيح' },
+      { title: 'الدعاء عند دخول الخلاء والخروج منه', how: 'التعوذ قبل الدخول (اللهم إني أعوذ بك من الخبث والخبائث) وطلب الغفران بعد الخروج (غفرانك).', hadith: 'كان النبي ﷺ إذا دخل الخلاء قال: «اللهم إني أعوذ بك من الخبث والخبائث»', source: 'صحيح البخاري ومسلم', grade: 'حديث صحيح' },
+      { title: 'نفض الفراش قبل النوم', how: 'نفض طرف الإزار أو الفراش قبل الاستلقاء عليه.', hadith: '«إذا أوى أحدكم إلى فراشه فلينفض فراشه بداخلة إزاره فإنه لا يدري ما خلفه عليه»', source: 'صحيح البخاري ومسلم', grade: 'حديث صحيح' },
+      { title: 'قراءة آية الكرسي دبر كل صلاة وعند النوم', how: 'تلاوة آية الكرسي بخشوع وتدبر.', hadith: '«من قرأ آية الكرسي دبر كل صلاة مكتوبة لم يمنعه من دخول الجنة إلا أن يموت»', source: 'السنن الكبرى للنسائي / صحيح الجامع', grade: 'حديث صحيح' },
+      { title: 'الوتر ولو بركعة في آخر الليل', how: 'جعل آخر صلاة الليل وترًا.', hadith: '«اجعلوا آخر صلاتكم بالليل وترًا»', source: 'صحيح البخاري ومسلم', grade: 'حديث صحيح' },
+      { title: 'صيام ثلاثة أيام من الشهر', how: 'صيام ثلاثة أيام تطوعًا كل شهر (ويُستحب أن تكون أيام البيض: 13، 14، 15).', hadith: '«صوم ثلاثة أيام من كل شهر صوم الدهر»', source: 'صحيح البخاري ومسلم', grade: 'حديث صحيح' },
+      { title: 'عيادة المريض وتفقده', how: 'زيارة المريض والدعاء له بالشفاء وتطييب خاطره.', hadith: '«من عاد مريضًا لم يزل في خرفة الجنة حتى يرجع»', source: 'صحيح مسلم', grade: 'حديث صحيح' },
+      { title: 'صلة الرحم والسؤال عن الأقارب', how: 'التواصل بالزيارة أو الاتصال أو البر والإحسان للأرحام.', hadith: '«من سره أن يبسط له في رزقه، وأن ينسأ له في أثره، فليصل رحمه»', source: 'صحيح البخاري ومسلم', grade: 'حديث صحيح' },
+      { title: 'الاستغفار والذكر في المجلس', how: 'ختم الجلسات بدعاء كفارة المجلس: «سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت، أستغفرك وأتوب إليك».', hadith: '«من جلس في مجلس فكثر فيه لغطه فقال قبل أن يقوم... غفر له ما كان في مجلسه ذلك»', source: 'سنن الترمذي', grade: 'حديث حسن صحيح' },
+      { title: 'الدعاء لأخيك المسلم بظهر الغيب', how: 'سؤال الله الخير لأخيك دون علمه ليؤمِّن الملك ولك بمثله.', hadith: '«دعوة المرء المسلم لأخيه بظهر الغيب مستجابة، عند رأسه ملك موكل... آمين ولك بمثل»', source: 'صحيح مسلم', grade: 'حديث صحيح' },
+      { title: 'الرفق في الأمور كلها', how: 'التحلي باللين والحلم وتجنب الفظاظة والحدة.', hadith: '«إن الله رفيق يحب الرفق في الأمر كله»', source: 'صحيح البخاري ومسلم', grade: 'حديث صحيح' },
+      { title: 'كظم الغيظ والعفو عند المقدرة', how: 'ضبط النفس عند الغضب ابتغاء وجه الله.', hadith: '«ومن كظم غيظًا وهو قادر على أن ينفذه دعاه الله عز وجل على رؤوس الخلائق يوم القيامة»', source: 'سنن أبي داود والترمذي', grade: 'حديث حسن' },
+      { title: 'الصدقة ولو بالقليل', how: 'إخراج ما تيسر من مال أو طعام أو نفع للناس.', hadith: '«اتقوا النار ولو بشق تمرة»', source: 'صحيح البخاري ومسلم', grade: 'حديث صحيح' },
+      { title: 'الشرب جالسًا والتنفس خارج الإناء', how: 'الجلوس عند الشرب وعدم التنفس داخل الكأس.', hadith: 'نهى النبي ﷺ أن يُشرب من فم السقاء، وأن يتنفس في الإناء', source: 'صحيح البخاري ومسلم', grade: 'حديث صحيح' },
+      { title: 'بر الوالدين وخفض جناح الرحمة لهما', how: 'طاعتهما في المعروف والإحسان إليهما بالقول والفعل.', hadith: '«رغم أنفه، ثم رغم أنفه، ثم رغم أنفه» قيل: من يا رسول الله؟ قال: «من أدرك أبويه عند الكبر أحدهما أو كليهما فلم يدخل الجنة»', source: 'صحيح مسلم', grade: 'حديث صحيح' },
+      { title: 'المداومة على العمل الصالح وإن قل', how: 'الاستمرار على طاعة يسيرة خير من انقطاع عمل كبير.', hadith: '«أحب الأعمال إلى الله أدومها وإن قل»', source: 'صحيح البخاري ومسلم', grade: 'حديث صحيح' },
+      { title: 'شكر النعم وتجديد التوبة', how: 'الرجوع إلى الله بالاستغفار والندم وشكر فضله في ختام الرحلة وبداية عهد جديد.', hadith: '«يا أيها الناس توبوا إلى الله، فإني أتوب في اليوم إليه مائة مرة»', source: 'صحيح مسلم', grade: 'حديث صحيح' }
+    ];
+
+    // 30 Unique Islamic Facts ("هل تعلم؟")
+    const FACTS_30 = [
+      'المحافظة على الصلوات الخمس في أوقاتها تكفّر الخطايا وتُعدّ عماد الدين وأول ما يُحاسب عليه العبد يوم القيامة.',
+      'ذكر الله يحيي القلوب ويطمئن النفس؛ قال تعالى: ﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾ [الرعد: 28].',
+      'الصدقة لا تنقص مالًا بل تباركه، وتطفئ الخطيئة كما يطفئ الماء النار، وتظل صاحبها يوم القيامة.',
+      'صلة الرحم سبب في سعة الرزق وطول العمر في البركة ومحبة الله لمن يصل رحمه.',
+      'بر الوالدين من أعظم القربات بعد الصلاة، وقد قرن الله تعالى حقهما بعبادته في كتابه الكريم.',
+      'قيام الليل دأب الصالحين ومقربة إلى الله، وفي الليل ساعة يستجاب فيها الدعاء.',
+      'قراءة القرآن شفاعة لصاحبه يوم القيامة، وبكل حرف حسنة والحسنة بعشر أمثالها.',
+      'الاستغفار مفتاح للفرج وتفريج الهموم وتيسير الرزق؛ قال تعالى: ﴿فَقُلْتُ اسْتَغْفِرُوا رَبَّهُ إِنَّهُ كَانَ غَفَّارًا﴾ [نوح: 10].',
+      'سنة الفجر القبلية خير من الدنيا وما فيها، كما أخبر النبي ﷺ في الحديث الصحيح.',
+      'قراءة سورة الكهف يوم الجمعة نور للمسلم ما بين الجمعتين.',
+      'الصلاة على النبي ﷺ يوم الجمعة وليلتها مستحبة ومُكثّرة، ومن صلى عليه واحدة صلى الله عليه بها عشرًا.',
+      'صيام الاثنين والخميس يرفع فيهما عمل العبد إلى الله، فأحبّ النبي ﷺ أن يُرفع عمله وهو صائم.',
+      'الدعاء سلاح المؤمن، وهو عبادة عظيمة، والله قريب يجيب دعوة الداع إذا دعاه.',
+      'التبكير إلى صلاة الجمعة له فضل عظيم، فالملائكة تكتب السابقين الأولين.',
+      'الرفق واللين يزينان كل عمل، وما وُضع الرفق في شيء إلا زانه.',
+      'كظم الغيظ من صفات المتقين الذين أعد الله لهم الجنة في قوله تعالى: ﴿وَالْكَاظِمِينَ الْغَيْظَ وَالْعَافِينَ عَنِ النَّاسِ﴾ [آل عمران: 134].',
+      'إفشاء السلام ينشر المحبة والألفة بين الناس ويُعدّ من أسباب دخول الجنة.',
+      'المداومة على القليل المستمر تبني عادة راسخة وتوافق هدي النبي ﷺ في حب العمل الدائم.',
+      'الوضوء قبل النوم يجعل للمسلم في شعاره ملكًا يستغفر له طوال ليله.',
+      'صلاة الضحى صلاة الأوابين وتجزئ عن صدقة مفاصل الجسد.',
+      'إماطة الأذى عن الطريق شعبة من شعب الإيمان وتدل على رحمة المسلم بمجتمعه.',
+      'النية الصالحة تحوّل العادات المباحة كالأكل والنوم والعمل إلى عبادات يُثاب عليها المسلم.',
+      'العفو عن الناس يورث العز في الدنيا والأجر العظيم عند الله في الآخرة.',
+      'التفكر في آيات الله في الكون والأنفس يزيد الإيمان ويثبّت اليقين.',
+      'الصدق يهدي إلى البر، والبر يهدي إلى الجنة، ولا يزال الرجل يصدق ويتحرى الصدق حتى يُكتب عند الله صديقًا.',
+      'الحرص على الوتر يختم صلاة الليل ويجعل للمؤمن حظًا من قيام الليل ولو بركعة.',
+      'الشكر قيد النعم الموجودة وصائد النعم المفقودة؛ قال تعالى: ﴿لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ﴾ [إبراهيم: 7].',
+      'التوبة باب مفتوح ما لم تُغرغر النفس أو تطلع الشمس من مغربها، والله يفرح بتوبة عبده.',
+      'حسن الخلق أثقل شيء يوضع في ميزان العبد يوم القيامة.',
+      'الاستمرار بعد انتهاء الثلاثين يومًا هو الثمرة الحقيقية للرحلة، فالمقصود بناء عادة تدوم مع العمر.'
+    ];
+
+    // State initialization
+    function getDefaultDayData(dayIndex) {
+      const prayers = {};
+      PRAYERS_CONFIG.forEach(p => {
+        const nafls = {};
+        p.nafls.forEach(n => { nafls[n.id] = false; });
+        prayers[p.id] = {
+          method: null, // 'masjid' | 'alone' | 'congregation_other'
+          done: false,
+          excused: false,
+          timeLogged: '',
+          nafls
+        };
+      });
+
+      const friday = {};
+      FRIDAY_DEEDS.forEach(f => { friday[f.id] = false; });
+
+      return {
+        prayers,
+        quran: {
+          dailyDone: false,
+          dailyPages: 1,
+          baqarahDone: false,
+          baqarahUnit: 'صفحة واحدة',
+          baqarahLastSpot: '',
+          hifzDone: false,
+          hifzSurah: '',
+          hifzVerses: '',
+          reviewDone: false,
+          reviewAmount: ''
+        },
+        istighfar: {
+          count: 0,
+          goal: 100
+        },
+        sunnahDone: false,
+        fastingDone: false,
+        friday
+      };
+    }
+
+    function createInitialState() {
+      const days = {};
+      for (let i = 1; i <= TOTAL_DAYS; i++) {
+        days[i] = getDefaultDayData(i);
+      }
+      return {
+        city: 'cairo',
+        selectedDay: 1,
+        activeTab: 'all',
+        userAccount: '',
+        days
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        const base = createInitialState();
+        return {
+          ...base,
+          ...parsed,
+          days: { ...base.days, ...(parsed.days || {}) }
+        };
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Storage save issue:', e);
+      }
+    }
+
+    function getDayDate(dayNumber) {
+      const d = new Date(START_DATE);
+      d.setDate(START_DATE.getDate() + (dayNumber - 1));
+      return d;
+    }
+
+    function formatGregorianArabic(dateObj) {
+      return new Intl.DateTimeFormat('ar-EG-u-ca-gregory', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      }).format(dateObj);
+    }
+
+    function formatHijriArabic(dateObj) {
+      try {
+        return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        }).format(dateObj) + ' هـ';
+      } catch (e) {
+        return 'التقويم الهجري';
+      }
+    }
+
+    function isFriday(dateObj) { return dateObj.getDay() === 5; }
+    function isMonday(dateObj) { return dateObj.getDay() === 1; }
+    function isThursday(dateObj) { return dateObj.getDay() === 4; }
+    function isFastingDay(dateObj) { return isMonday(dateObj) || isThursday(dateObj); }
+
+    function calculateDaySummary(dayNumber) {
+      const dData = state.days[dayNumber];
+      const dateObj = getDayDate(dayNumber);
+      const fri = isFriday(dateObj);
+      const fastDay = isFastingDay(dateObj);
+
+      let totalTasks = 0;
+      let completedTasks = 0;
+      let points = 0;
+
+      // 5 Prayers + Nafls
+      PRAYERS_CONFIG.forEach(p => {
+        const pState = dData.prayers[p.id];
+        if (!pState.excused) {
+          totalTasks += 1;
+          if (pState.done && pState.method) {
+            completedTasks += 1;
+            points += p.fardPoints;
+          }
+        }
+        p.nafls.forEach(n => {
+          totalTasks += 1;
+          if (pState.nafls[n.id]) {
+            completedTasks += 1;
+            points += n.points;
+          }
+        });
+      });
+
+      // Quran (3 parts: daily, baqarah, hifz/review)
+      totalTasks += 3;
+      if (dData.quran.dailyDone) { completedTasks += 1; points += 10; }
+      if (dData.quran.baqarahDone) { completedTasks += 1; points += 10; }
+      if (dData.quran.hifzDone || dData.quran.reviewDone) {
+        completedTasks += 1;
+        if (dData.quran.hifzDone) points += 10;
+        if (dData.quran.reviewDone) points += 10;
+      }
+
+      // Istighfar goal
+      totalTasks += 1;
+      const goal = Math.max(1, Number(dData.istighfar.goal) || 100);
+      if (dData.istighfar.count >= goal) {
+        completedTasks += 1;
+        points += 5;
+      }
+
+      // Sunnah of the day
+      totalTasks += 1;
+      if (dData.sunnahDone) { completedTasks += 1; points += 10; }
+
+      // Monday / Thursday fasting
+      if (fastDay) {
+        totalTasks += 1;
+        if (dData.fastingDone) { completedTasks += 1; points += 10; }
+      }
+
+      // Friday deeds
+      if (fri) {
+        FRIDAY_DEEDS.forEach(f => {
+          totalTasks += 1;
+          if (dData.friday[f.id]) {
+            completedTasks += 1;
+            points += f.points;
+          }
+        });
+      }
+
+      const percent = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+      const isComplete = totalTasks > 0 && completedTasks === totalTasks;
+      if (isComplete) points += 15; // Daily completion bonus
+
+      return { totalTasks, completedTasks, remainingTasks: Math.max(0, totalTasks - completedTasks), points, percent, isComplete };
+    }
+
+    function calculateOverallStats() {
+      let totalPoints = 0;
+      let completedDays = 0;
+      let totalPrayers = 0;
+      let totalNafls = 0;
+      let totalQuranPages = 0;
+      let baqarahDays = 0;
+      let hifzDays = 0;
+      let totalIstighfar = 0;
+      let sunnahDays = 0;
+      let fastingDays = 0;
+      let activeDays = 0;
+
+      for (let i = 1; i <= TOTAL_DAYS; i++) {
+        const dData = state.days[i];
+        const sum = calculateDaySummary(i);
+        totalPoints += sum.points;
+        if (sum.isComplete) completedDays += 1;
+        if (sum.completedTasks > 0 || dData.istighfar.count > 0) activeDays += 1;
+
+        PRAYERS_CONFIG.forEach(p => {
+          if (dData.prayers[p.id].done && dData.prayers[p.id].method) totalPrayers += 1;
+          p.nafls.forEach(n => { if (dData.prayers[p.id].nafls[n.id]) totalNafls += 1; });
+        });
+
+        if (dData.quran.dailyDone) totalQuranPages += Math.max(1, Number(dData.quran.dailyPages) || 1);
+        if (dData.quran.baqarahDone) baqarahDays += 1;
+        if (dData.quran.hifzDone) hifzDays += 1;
+        totalIstighfar += Number(dData.istighfar.count) || 0;
+        if (dData.sunnahDone) sunnahDays += 1;
+        if (dData.fastingDone) fastingDays += 1;
+      }
+
+      // Streak up to selected day
+      let streak = 0;
+      for (let i = state.selectedDay; i >= 1; i--) {
+        const s = calculateDaySummary(i);
+        if (s.percent >= 50) streak += 1;
+        else break;
+      }
+
+      const overallPercent = Math.round((totalPoints / (TOTAL_DAYS * 130)) * 100);
+
+      return {
+        totalPoints,
+        completedDays,
+        totalPrayers,
+        totalNafls,
+        totalQuranPages,
+        baqarahDays,
+        hifzDays,
+        totalIstighfar,
+        sunnahDays,
+        fastingDays,
+        activeDays,
+        streak,
+        overallPercent: Math.min(100, overallPercent)
+      };
+    }
+
+    function getLevelInfo(points) {
+      if (points >= 1800) return { name: 'بطل الثلاثين يومًا', medal: '🏅 وسام الذروة الذهبي' };
+      if (points >= 1200) return { name: 'صاحب الهمة', medal: '🌟 شارة الهمة العالية' };
+      if (points >= 700)  return { name: 'محافظ على الطاعات', medal: '✨ وسام المواظبة' };
+      if (points >= 250)  return { name: 'مجتهد', medal: '🌿 شارة الاجتهاد' };
+      return { name: 'مبتدئ في الرحلة', medal: '🌙 بداية مباركة' };
+    }
+
+    function renderAll() {
+      const dayNum = state.selectedDay;
+      const dateObj = getDayDate(dayNum);
+      const fri = isFriday(dateObj);
+      document.body.classList.toggle('friday-mode', fri);
+      document.getElementById('citySelect').value = state.city;
+
+      const overall = calculateOverallStats();
+      const level = getLevelInfo(overall.totalPoints);
+      const daySum = calculateDaySummary(dayNum);
+
+      // Hero stats
+      document.getElementById('heroStats').innerHTML = `
+        <div class="stat-box">
+          <div class="stat-label">اليوم الحالي من الرحلة</div>
+          <div class="stat-value">اليوم ${dayNum} من 30</div>
+          <div class="stat-sub">${formatGregorianArabic(dateObj)}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">التاريخ الهجري</div>
+          <div class="stat-value" style="font-size: 1.05rem;">${formatHijriArabic(dateObj)}</div>
+          <div class="stat-sub">إنجاز اليوم: ${daySum.percent}%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">نسبة الإنجاز الإجمالية</div>
+          <div class="stat-value">${overall.overallPercent}%</div>
+          <div class="stat-sub">${overall.completedDays} أيام مكتملة</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">إجمالي النقاط والمستوى</div>
+          <div class="stat-value">${overall.totalPoints} نقطة</div>
+          <div class="stat-sub">${level.name} • ${level.medal}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">سلسلة الالتزام</div>
+          <div class="stat-value">${overall.streak} ${overall.streak === 1 ? 'يوم' : 'أيام'}</div>
+          <div class="stat-sub">للتحفيز والتنظيم فقط</div>
+        </div>
+      `;
+
+      // Selected day heading
+      document.getElementById('selectedDayHeading').textContent =
+        `اليوم ${dayNum} — ${formatGregorianArabic(dateObj)} (${formatHijriArabic(dateObj)})`;
+      document.getElementById('selectedDaySpecialBadge').innerHTML = fri
+        ? '<span class="badge badge-gold">✨ يوم الجمعة المبارك</span>'
+        : isFastingDay(dateObj)
+          ? '<span class="badge badge-emerald">🌙 يوم صيام تطوعي (الاثنين / الخميس)</span>'
+          : '';
+
+      // Days strip
+      let stripHtml = '';
+      for (let i = 1; i <= TOTAL_DAYS; i++) {
+        const d = getDayDate(i);
+        const f = isFriday(d);
+        const s = calculateDaySummary(i);
+        const shortDate = `${d.getDate()}/${d.getMonth() + 1}`;
+        stripHtml += `
+          <div class="day-pill ${i === dayNum ? 'active' : ''} ${f ? 'friday-pill' : ''}" onclick="selectDay(${i})">
+            <div class="d-num">يوم ${i}</div>
+            <div class="d-date">${shortDate}</div>
+            <div class="d-badge">${f ? 'جمعة' : (s.percent > 0 ? s.percent + '%' : '—')}</div>
+          </div>
+        `;
+      }
+      document.getElementById('daysStrip').innerHTML = stripHtml;
+
+      // Special banners (Friday & Fasting)
+      const dData = state.days[dayNum];
+      let specialHtml = '';
+
+      if (isFastingDay(dateObj)) {
+        const dayLabel = isMonday(dateObj) ? 'الاثنين' : 'الخميس';
+        specialHtml += `
+          <div class="fasting-banner">
+            <div class="section-title" style="border-bottom-color: rgba(12,59,46,0.15);">
+              <h2>🌙 يوم الصيام — صيام يوم ${dayLabel} التطوعي</h2>
+              <span class="badge badge-emerald">تطوعي وليس إلزاميًا • 10 نقاط</span>
+            </div>
+            <p style="font-size: 0.9rem; margin-bottom: 10px;">
+              <strong>النية:</strong> نية صيام التطوع لله تعالى (تُعقد بالقلب دون اشتراط التلفظ)، مع مراعاة الأعذار الشرعية والرخص.
+            </p>
+            <div class="check-row" style="background: #fff;">
+              <label>
+                <input type="checkbox" ${dData.fastingDone ? 'checked' : ''} onchange="toggleFasting(${dayNum}, this.checked)" />
+                <span><strong>تسجيل صيام يوم ${dayLabel} التطوعي</strong></span>
+              </label>
+              <span class="badge badge-gold">+10 نقاط</span>
+            </div>
+            <p style="font-size: 0.88rem; margin-top: 10px;">
+              <strong>دعاء الإفطار المأثور:</strong> «ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ» (رواه أبو داود وحسنه الألباني).
+            </p>
+            <p style="font-size: 0.85rem; color: var(--muted); margin-top: 6px;">
+              <strong>فضل صيام الاثنين والخميس:</strong> «تُعْرَضُ الْأَعْمَالُ يَوْمَ الِاثْنَيْنِ وَالْخَمِيسِ، فَأُحِبُّ أَنْ يُعْرَضَ عَمَلِي وَأَنَا صَائِمٌ» (رواه الترمذي، وصححه الألباني).
+            </p>
+          </div>
+        `;
+      }
+
+      if (fri) {
+        let frHtml = '';
+        FRIDAY_DEEDS.forEach(item => {
+          frHtml += `
+            <div class="check-row" style="background: #fff;">
+              <label>
+                <input type="checkbox" ${dData.friday[item.id] ? 'checked' : ''} onchange="toggleFridayDeed(${dayNum}, '${item.id}', this.checked)" />
+                <span>${item.label}</span>
+              </label>
+              <span class="badge badge-gold">+${item.points} نقاط</span>
+            </div>
+          `;
+        });
+        specialHtml += `
+          <div class="friday-banner">
+            <div class="section-title" style="border-bottom-color: rgba(197,155,39,0.35);">
+              <h2>✨ يوم الجمعة المبارك — نفحات وأعمال الجمعة</h2>
+              <span class="badge badge-gold">تصميم خاص بيوم الجمعة</span>
+            </div>
+            <p style="font-size: 0.88rem; color: #5c450a; margin-bottom: 10px;">
+              اغتنم بركة يوم الجمعة في إحياء هذه السنن والأعمال الثمانية:
+            </p>
+            ${frHtml}
+          </div>
+        `;
+      }
+
+      document.getElementById('specialDayContainer').innerHTML = specialHtml;
+
+      renderPrayers(dayNum);
+      renderQuran(dayNum);
+      renderIstighfar(dayNum);
+      renderSunnah(dayNum);
+      renderHarvestAndFact(dayNum);
+      renderStats();
+      renderDataTab();
+      applyTabVisibility();
+    }
+
+    function renderPrayers(dayNum) {
+      const dData = state.days[dayNum];
+      const cityTimes = CITIES[state.city] || CITIES.cairo;
+
+      const methods = [
+        { key: 'masjid', label: 'صليت في المسجد' },
+        { key: 'alone', label: 'صليت منفردًا' },
+        { key: 'congregation_other', label: 'صليت في جماعة خارج المسجد' }
+      ];
+
+      let html = '';
+      PRAYERS_CONFIG.forEach(p => {
+        const pState = dData.prayers[p.id];
+        const statusText = pState.excused
+          ? 'عذر شرعي (بدون خصم نقاط)'
+          : (pState.done && pState.method ? 'تم تسجيلها' : 'لم تُصلَّ بعد');
+        const statusBadge = pState.excused
+          ? 'badge-gold'
+          : (pState.done && pState.method ? 'badge-emerald' : 'badge-muted');
+
+        let methodButtons = '';
+        methods.forEach(m => {
+          const isSelected = !pState.excused && pState.method === m.key;
+          methodButtons += `
+            <label class="method-option ${isSelected ? 'selected' : ''}">
+              <input type="radio" name="method_${dayNum}_${p.id}" ${isSelected ? 'checked' : ''}
+                ${pState.excused ? 'disabled' : ''}
+                onchange="selectPrayerMethod(${dayNum}, '${p.id}', '${m.key}')" />
+              <span>${m.label}</span>
+            </label>
+          `;
+        });
+
+        let naflRows = '';
+        p.nafls.forEach(n => {
+          naflRows += `
+            <div class="check-row">
+              <label>
+                <input type="checkbox" ${pState.nafls[n.id] ? 'checked' : ''}
+                  onchange="toggleNafl(${dayNum}, '${p.id}', '${n.id}', this.checked)" />
+                <span>${n.label}</span>
+              </label>
+              <span class="badge badge-gold">+${n.points} نقاط</span>
+            </div>
+          `;
+        });
+
+        html += `
+          <div class="prayer-card">
+            <div class="prayer-top">
+              <div>
+                <span class="prayer-name">${p.name}</span>
+                <span class="badge badge-emerald" style="margin-right: 8px;">فرض (+${p.fardPoints} نقاط)</span>
+              </div>
+              <span class="badge ${statusBadge}">${statusText}</span>
+            </div>
+
+            <div class="methods-group">${methodButtons}</div>
+
+            <div class="prayer-meta">
+              <span>🕒 وقت الصلاة التقريبي (${cityTimes.name}): <strong>${cityTimes[p.id]}</strong></span>
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <span>وقت تسجيل الإنجاز (اختياري):</span>
+                <input type="time" value="${pState.timeLogged || ''}"
+                  onchange="updatePrayerTime(${dayNum}, '${p.id}', this.value)" />
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <input type="checkbox" ${pState.excused ? 'checked' : ''}
+                  onchange="togglePrayerExcused(${dayNum}, '${p.id}', this.checked)" />
+                <span>عذر شرعي</span>
+              </label>
+            </div>
+
+            <div class="nafl-box">
+              <div class="nafl-title">النوافل والسنن الخاصة بـ ${p.name} (منفصلة عن الفريضة):</div>
+              ${naflRows}
+            </div>
+          </div>
+        `;
+      });
+
+      document.getElementById('prayersList').innerHTML = html;
+    }
+
+    function renderQuran(dayNum) {
+      const q = state.days[dayNum].quran;
+      document.getElementById('quranSections').innerHTML = `
+        <div class="prayer-card">
+          <h3 style="color: var(--emerald-dark); margin-bottom: 8px;">1. ورد القرآن اليومي</h3>
+          <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 10px;">
+            الحد الأدنى صفحة واحدة يوميًا مع إمكانية زيادة عدد الصفحات.
+          </p>
+          <label style="display: block; font-size: 0.85rem; margin-bottom: 6px;">عدد الصفحات المقروءة اليوم:</label>
+          <input type="number" min="1" max="604" value="${q.dailyPages}" style="width: 100%; margin-bottom: 10px;"
+            onchange="updateQuranField(${dayNum}, 'dailyPages', Math.max(1, Number(this.value) || 1))" />
+          <div class="check-row" style="background: #fff;">
+            <label>
+              <input type="checkbox" ${q.dailyDone ? 'checked' : ''}
+                onchange="updateQuranField(${dayNum}, 'dailyDone', this.checked)" />
+              <span><strong>إتمام ورد القرآن اليومي</strong></span>
+            </label>
+            <span class="badge badge-gold">+10 نقاط</span>
+          </div>
+        </div>
+
+        <div class="prayer-card">
+          <h3 style="color: var(--emerald-dark); margin-bottom: 8px;">2. ورد سورة البقرة</h3>
+          <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 10px;">
+            حدد مقدار الورد اليومي وسجّل آخر موضع وصلت إليه.
+          </p>
+          <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">مقدار الورد:</label>
+          <select style="width: 100%; margin-bottom: 8px;"
+            onchange="updateQuranField(${dayNum}, 'baqarahUnit', this.value)">
+            <option ${q.baqarahUnit === 'صفحة واحدة' ? 'selected' : ''}>صفحة واحدة</option>
+            <option ${q.baqarahUnit === 'صفحتان' ? 'selected' : ''}>صفحتان</option>
+            <option ${q.baqarahUnit === 'ربع حزب' ? 'selected' : ''}>ربع حزب</option>
+            <option ${q.baqarahUnit === 'نصف حزب' ? 'selected' : ''}>نصف حزب</option>
+            <option ${q.baqarahUnit === 'سورة البقرة كاملة' ? 'selected' : ''}>سورة البقرة كاملة</option>
+          </select>
+          <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">آخر موضع وصلت إليه:</label>
+          <input type="text" placeholder="مثال: آية 142 أو صفحة 22" value="${escapeAttr(q.baqarahLastSpot)}"
+            style="width: 100%; margin-bottom: 10px;"
+            onchange="updateQuranField(${dayNum}, 'baqarahLastSpot', this.value)" />
+          <div class="check-row" style="background: #fff;">
+            <label>
+              <input type="checkbox" ${q.baqarahDone ? 'checked' : ''}
+                onchange="updateQuranField(${dayNum}, 'baqarahDone', this.checked)" />
+              <span><strong>إنجاز ورد سورة البقرة</strong></span>
+            </label>
+            <span class="badge badge-gold">+10 نقاط</span>
+          </div>
+        </div>
+
+        <div class="prayer-card">
+          <h3 style="color: var(--emerald-dark); margin-bottom: 8px;">3. حفظ القرآن الكريم والمراجعة</h3>
+          <label style="display: block; font-size: 0.84rem; margin-bottom: 4px;">السورة والآيات للحفظ الجديد:</label>
+          <div style="display: flex; gap: 6px; margin-bottom: 8px;">
+            <input type="text" placeholder="السورة" value="${escapeAttr(q.hifzSurah)}" style="width: 55%;"
+              onchange="updateQuranField(${dayNum}, 'hifzSurah', this.value)" />
+            <input type="text" placeholder="الآيات (1-10)" value="${escapeAttr(q.hifzVerses)}" style="width: 45%;"
+              onchange="updateQuranField(${dayNum}, 'hifzVerses', this.value)" />
+          </div>
+          <div class="check-row" style="background: #fff; margin-bottom: 10px;">
+            <label>
+              <input type="checkbox" ${q.hifzDone ? 'checked' : ''}
+                onchange="updateQuranField(${dayNum}, 'hifzDone', this.checked)" />
+              <span><strong>إتمام الحفظ الجديد</strong></span>
+            </label>
+            <span class="badge badge-gold">+10 نقاط</span>
+          </div>
+
+          <label style="display: block; font-size: 0.84rem; margin-bottom: 4px;">مقدار مراجعة المحفوظ السابق:</label>
+          <input type="text" placeholder="مثال: مراجعة جزء عم أو 3 صفحات" value="${escapeAttr(q.reviewAmount)}"
+            style="width: 100%; margin-bottom: 8px;"
+            onchange="updateQuranField(${dayNum}, 'reviewAmount', this.value)" />
+          <div class="check-row" style="background: #fff;">
+            <label>
+              <input type="checkbox" ${q.reviewDone ? 'checked' : ''}
+                onchange="updateQuranField(${dayNum}, 'reviewDone', this.checked)" />
+              <span><strong>إتمام مراجعة المحفوظ</strong></span>
+            </label>
+            <span class="badge badge-gold">+10 نقاط</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderIstighfar(dayNum) {
+      const ist = state.days[dayNum].istighfar;
+      const goal = Math.max(1, Number(ist.goal) || 100);
+      const pct = Math.min(100, Math.round((ist.count / goal) * 100));
+
+      document.getElementById('istighfarSection').innerHTML = `
+        <div class="grid-2">
+          <div class="tasbih-display">
+            <div class="badge badge-emerald">أستغفر الله وأتوب إليه</div>
+            <div class="tasbih-count" id="istCountDisplay">${ist.count}</div>
+            <div style="font-size: 0.88rem; color: var(--muted); margin-top: 4px;">
+              الهدف اليومي: <strong>${goal}</strong> مرة (${pct}%)
+            </div>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: ${pct}%;"></div></div>
+            <button class="btn btn-gold tasbih-btn" onclick="incrementIstighfar(${dayNum})">
+              ＋ استغفر الله (+1)
+            </button>
+            <div style="display: flex; gap: 8px; justify-content: center; margin-top: 10px; flex-wrap: wrap;">
+              <button class="btn btn-light-outline" onclick="addIstighfarBatch(${dayNum}, 10)">+10</button>
+              <button class="btn btn-light-outline" onclick="addIstighfarBatch(${dayNum}, 33)">+33</button>
+              <button class="btn btn-light-outline" onclick="resetDayIstighfar(${dayNum})">تصفير عداد اليوم</button>
+            </div>
+          </div>
+
+          <div class="prayer-card" style="display: flex; flex-direction: column; justify-content: center;">
+            <h3 style="color: var(--emerald-dark); margin-bottom: 8px;">ضبط الهدف اليومي للاستغفار</h3>
+            <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 10px;">
+              يمكنك تعديل هدفك اليومي في أي وقت بما يناسب همتك، ولا يُعدّ عدد معين واجبًا شرعيًا؛ تحقيق الهدف يمنحك <strong>5 نقاط</strong> تحفيزية.
+            </p>
+            <label style="font-size: 0.86rem; margin-bottom: 6px;">الهدف اليومي لليوم ${dayNum}:</label>
+            <input type="number" min="1" max="10000" value="${goal}" style="width: 100%; margin-bottom: 12px;"
+              onchange="updateIstighfarGoal(${dayNum}, this.value)" />
+            <div class="note-box">
+              تصفير عداد اليوم يخص عداد هذا اليوم فقط ويحتفظ بإحصائيات الأيام السابقة كاملة.
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSunnah(dayNum) {
+      const s = SUNNAHS_30[(dayNum - 1) % SUNNAHS_30.length];
+      const done = state.days[dayNum].sunnahDone;
+
+      document.getElementById('sunnahSection').innerHTML = `
+        <div class="prayer-card" style="background: #fff;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+            <h3 style="font-size: 1.15rem; color: var(--emerald-dark);">${s.title}</h3>
+            <span class="badge badge-emerald">${s.grade} • ${s.source}</span>
+          </div>
+          <p style="margin-bottom: 10px;"><strong>طريقة التطبيق:</strong> ${s.how}</p>
+          <blockquote class="quran-font" style="font-size: 1.25rem; background: var(--ivory); border-right: 4px solid var(--gold); padding: 12px 14px; border-radius: 10px; margin-bottom: 12px;">
+            ${s.hadith}
+          </blockquote>
+          <div class="check-row" style="background: var(--emerald-soft);">
+            <label>
+              <input type="checkbox" ${done ? 'checked' : ''}
+                onchange="toggleSunnahDone(${dayNum}, this.checked)" />
+              <span><strong>أحييت هذه السنة اليوم</strong></span>
+            </label>
+            <span class="badge badge-gold">+10 نقاط</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHarvestAndFact(dayNum) {
+      const sum = calculateDaySummary(dayNum);
+      const fact = FACTS_30[(dayNum - 1) % FACTS_30.length];
+
+      let encouragement = sum.isComplete
+        ? 'ما شاء الله! أتممت مهام هذا اليوم بنجاح، فاحمد الله على التوفيق واسأله الثبات والقبول.'
+        : (sum.percent >= 50
+            ? 'سعي مبارك وجهد طيب! كل خطوة صالحة تقرّبك من الله، وأكمل ما تيسر دون تشديد أو إحباط.'
+            : 'كل بداية أو عودة إلى الله خير؛ لا تحبط إن فاتك شيء، فباب الخير مفتوح، وابدأ خطوة بسيطة اليوم.');
+
+      document.getElementById('harvestCard').innerHTML = `
+        <div class="section-title">
+          <h2>🏆 حصاد يومك — اليوم ${dayNum}</h2>
+          <span class="badge badge-gold">${sum.percent}% إنجاز</span>
+        </div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: ${sum.percent}%;"></div></div>
+        <ul style="list-style: none; margin: 12px 0; font-size: 0.94rem;">
+          <li style="padding: 5px 0;">• إجمالي الأعمال المطلوبة اليوم: <strong>${sum.totalTasks}</strong></li>
+          <li style="padding: 5px 0;">• عدد الأعمال المنجزة: <strong>${sum.completedTasks}</strong></li>
+          <li style="padding: 5px 0;">• عدد الأعمال المتبقية / غير المنجزة: <strong>${sum.remainingTasks}</strong></li>
+          <li style="padding: 5px 0;">• إجمالي النقاط المكتسبة في اليوم: <strong>${sum.points}</strong> نقطة ${sum.isComplete ? '(شاملة مكافأة إتمام اليوم +15)' : ''}</li>
+        </ul>
+        <div class="note-box">${encouragement}</div>
+        <p style="font-size: 0.78rem; color: var(--muted); margin-top: 10px;">
+          تنبيه: النقاط وسيلة للتحفيز والتنظيم فقط، وليست مقياسًا حقيقيًا لثواب العبادات عند الله.
+        </p>
+      `;
+
+      document.getElementById('didYouKnowCard').innerHTML = `
+        <div class="section-title">
+          <h2>💡 هل تعلم؟</h2>
+          <span class="badge badge-emerald">معلومة اليوم (${dayNum} من 30)</span>
+        </div>
+        <p style="font-size: 1rem; line-height: 1.85; color: var(--ink);">${fact}</p>
+        <div class="note-box" style="margin-top: 14px;">
+          معلومة متجددة يوميًا طوال الثلاثين يومًا دون تكرار.
+        </div>
+      `;
+    }
+
+    function renderStats() {
+      const ov = calculateOverallStats();
+      const level = getLevelInfo(ov.totalPoints);
+
+      let barsHtml = '';
+      let maxPts = 1;
+      const dayPoints = [];
+      for (let i = 1; i <= TOTAL_DAYS; i++) {
+        const pt = calculateDaySummary(i).points;
+        dayPoints.push(pt);
+        if (pt > maxPts) maxPts = pt;
+      }
+
+      for (let i = 1; i <= TOTAL_DAYS; i++) {
+        const pt = dayPoints[i - 1];
+        const hPct = Math.max(4, Math.round((pt / maxPts) * 100));
+        barsHtml += `
+          <div class="chart-col" title="اليوم ${i}: ${pt} نقطة">
+            <div class="chart-bar" style="height: ${hPct}%;"></div>
+            <div class="chart-lbl">${i}</div>
+          </div>
+        `;
+      }
+
+      document.getElementById('statsCard').innerHTML = `
+        <div class="section-title">
+          <h2>📈 لوحة الإحصائيات والتقدم عبر 30 يومًا</h2>
+          <span class="badge badge-gold">${level.name} — ${level.medal}</span>
+        </div>
+        <div class="grid-3" style="margin-bottom: 16px;">
+          <div class="prayer-card"><strong>الأيام المكتملة:</strong> ${ov.completedDays} / ${TOTAL_DAYS}</div>
+          <div class="prayer-card"><strong>الصلوات المفروضة المسجلة:</strong> ${ov.totalPrayers}</div>
+          <div class="prayer-card"><strong>النوافل المنجزة:</strong> ${ov.totalNafls}</div>
+          <div class="prayer-card"><strong>صفحات القرآن المقروءة:</strong> ${ov.totalQuranPages}</div>
+          <div class="prayer-card"><strong>أيام ورد سورة البقرة:</strong> ${ov.baqarahDays}</div>
+          <div class="prayer-card"><strong>أيام الحفظ الجديد:</strong> ${ov.hifzDays}</div>
+          <div class="prayer-card"><strong>إجمالي مرات الاستغفار:</strong> ${ov.totalIstighfar}</div>
+          <div class="prayer-card"><strong>السنن النبوية المُحياة:</strong> ${ov.sunnahDays}</div>
+          <div class="prayer-card"><strong>أيام الصيام المسجلة:</strong> ${ov.fastingDays}</div>
+        </div>
+        <h3 style="font-size: 1rem; color: var(--emerald-dark); margin-bottom: 8px;">تطور النقاط يومًا بعد يوم (من 1 إلى 30)</h3>
+        <div class="chart-wrap">${barsHtml}</div>
+      `;
+    }
+
+    function renderDataTab() {
+      document.getElementById('dataCard').innerHTML = `
+        <div class="section-title">
+          <h2>💾 نظام حفظ البيانات والنسخ الاحتياطي</h2>
+          <span class="badge badge-emerald">حفظ تلقائي فوري</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 12px;">
+          يتم حفظ جميع إنجازاتك ونقاطك وسجل الأيام تلقائيًا في متصفحك، ويمكنك التنقل بين الأيام الـ 30 لمراجعة أو تحديث أي يوم دون الاعتماد على تغيير ساعة الجهاز.
+        </p>
+        <div style="margin-bottom: 14px;">
+          <label style="display: block; font-size: 0.86rem; margin-bottom: 4px;">اسم الحساب أو المعرف الشخصي للنسخة الاحتياطية (اختياري):</label>
+          <input type="text" placeholder="مثال: حسابي الشخصي" value="${escapeAttr(state.userAccount || '')}"
+            style="max-width: 340px; width: 100%;"
+            onchange="state.userAccount = this.value; saveState();" />
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <button class="btn btn-emerald" onclick="exportBackup()">⬇ تصدير نسخة احتياطية (JSON)</button>
+          <label class="btn btn-light-outline" style="cursor: pointer;">
+            ⬆ استيراد نسخة احتياطية
+            <input type="file" accept=".json,application/json" style="display: none;" onchange="importBackup(event)" />
+          </label>
+          <button class="btn btn-light-outline" style="color: var(--danger); border-color: #e2b4b0;" onclick="resetAllData()">
+            🗑 إعادة ضبط الرحلة بالكامل
+          </button>
+        </div>
+        <div id="dataFeedback" style="margin-top: 10px; font-size: 0.88rem; color: var(--success);"></div>
+      `;
+    }
+
+    // Event Handlers
+    function selectDay(dayNum) {
+      state.selectedDay = Math.min(TOTAL_DAYS, Math.max(1, dayNum));
+      saveState();
+      renderAll();
+    }
+
+    function jumpToRealOrFirstDay() {
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const startMidnight = new Date(START_DATE.getFullYear(), START_DATE.getMonth(), START_DATE.getDate());
+      const diffDays = Math.floor((todayMidnight - startMidnight) / (1000 * 60 * 60 * 24)) + 1;
+      if (diffDays >= 1 && diffDays <= TOTAL_DAYS) {
+        selectDay(diffDays);
+      } else {
+        selectDay(1);
+      }
+    }
+
+    function startTodayJourney() {
+      jumpToRealOrFirstDay();
+      switchTab('all');
+      document.getElementById('tab-prayers').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      saveState();
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      applyTabVisibility();
+    }
+
+    function applyTabVisibility() {
+      const tab = state.activeTab;
+      const sections = document.querySelectorAll('.tab-section');
+      if (tab === 'all') {
+        sections.forEach(sec => {
+          sec.classList.toggle('hidden', sec.id === 'tab-stats' || sec.id === 'tab-data');
+        });
+      } else {
+        sections.forEach(sec => {
+          sec.classList.toggle('hidden', sec.id !== 'tab-' + tab);
+        });
+      }
+    }
+
+    function updateCity(cityKey) {
+      state.city = cityKey;
+      saveState();
+      renderPrayers(state.selectedDay);
+    }
+
+    function selectPrayerMethod(dayNum, prayerId, methodKey) {
+      const p = state.days[dayNum].prayers[prayerId];
+      p.excused = false;
+      p.method = methodKey;
+      p.done = true;
+      saveState();
+      renderAll();
+    }
+
+    function togglePrayerExcused(dayNum, prayerId, isExcused) {
+      const p = state.days[dayNum].prayers[prayerId];
+      p.excused = isExcused;
+      if (isExcused) {
+        p.method = null;
+        p.done = false;
+      }
+      saveState();
+      renderAll();
+    }
+
+    function updatePrayerTime(dayNum, prayerId, timeVal) {
+      state.days[dayNum].prayers[prayerId].timeLogged = timeVal;
+      saveState();
+    }
+
+    function toggleNafl(dayNum, prayerId, naflId, checked) {
+      state.days[dayNum].prayers[prayerId].nafls[naflId] = checked;
+      saveState();
+      renderAll();
+    }
+
+    function updateQuranField(dayNum, field, value) {
+      state.days[dayNum].quran[field] = value;
+      saveState();
+      renderAll();
+    }
+
+    function incrementIstighfar(dayNum) {
+      state.days[dayNum].istighfar.count = (Number(state.days[dayNum].istighfar.count) || 0) + 1;
+      saveState();
+      renderAll();
+    }
+
+    function addIstighfarBatch(dayNum, amount) {
+      state.days[dayNum].istighfar.count = (Number(state.days[dayNum].istighfar.count) || 0) + amount;
+      saveState();
+      renderAll();
+    }
+
+    function resetDayIstighfar(dayNum) {
+      state.days[dayNum].istighfar.count = 0;
+      saveState();
+      renderAll();
+    }
+
+    function updateIstighfarGoal(dayNum, val) {
+      state.days[dayNum].istighfar.goal = Math.max(1, Number(val) || 100);
+      saveState();
+      renderAll();
+    }
+
+    function toggleSunnahDone(dayNum, checked) {
+      state.days[dayNum].sunnahDone = checked;
+      saveState();
+      renderAll();
+    }
+
+    function toggleFasting(dayNum, checked) {
+      state.days[dayNum].fastingDone = checked;
+      saveState();
+      renderAll();
+    }
+
+    function toggleFridayDeed(dayNum, deedId, checked) {
+      state.days[dayNum].friday[deedId] = checked;
+      saveState();
+      renderAll();
+    }
+
+    function exportBackup() {
+      const payload = {
+        app: '30 يوم مسلم',
+        startDate: '2026-12-04',
+        exportedAt: new Date().toISOString(),
+        state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '30-days-muslim-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      const fb = document.getElementById('dataFeedback');
+      if (fb) fb.textContent = 'تم تصدير النسخة الاحتياطية بنجاح.';
+    }
+
+    function importBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const incomingState = parsed.state || parsed;
+          if (incomingState && incomingState.days) {
+            const base = createInitialState();
+            state = { ...base, ...incomingState, days: { ...base.days, ...incomingState.days } };
+            saveState();
+            renderAll();
+            const fb = document.getElementById('dataFeedback');
+            if (fb) fb.textContent = 'تم استيراد بياناتك واستعادة تقدمك بنجاح.';
+          }
+        } catch (err) {
+          alert('تعذر قراءة ملف النسخة الاحتياطية. تأكد من أنه ملف JSON صالح.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllData() {
+      if (confirm('هل أنت متأكد من مسح جميع الإنجازات والنقاط والبدء من جديد؟')) {
+        state = createInitialState();
+        saveState();
+        renderAll();
+      }
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+
+    // PWA: تثبيت التطبيق والعمل دون اتصال بعد أول زيارة
+    let deferredInstallPrompt = null;
+    const installButton = document.getElementById('installAppBtn');
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      if (installButton) installButton.hidden = false;
+    });
+
+    async function installApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        if (installButton) installButton.hidden = true;
+      } else {
+        alert('لتثبيت الموقع: افتح قائمة المتصفح ⋮ ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».');
+      }
+    }
+
+    window.addEventListener('appinstalled', () => {
+      if (installButton) installButton.hidden = true;
+    });
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js').catch((error) => {
+          console.warn('تعذر تسجيل Service Worker:', error);
+        });
+      });
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
